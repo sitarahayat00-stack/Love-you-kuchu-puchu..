@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World For My Kuchu Puchu ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fffaf3;--cream:#fdf3e7;--beige:#ead9c2;--gold:#c9a24b;--gold-soft:#e6c87a;--blush:#f6cdd3;--rose:#c4506e;--ink:#4a3428;--ink-soft:#7a5c4d;--card:rgba(255,252,247,.9);--shadow:0 24px 60px rgba(150,100,60,.18);--radius:26px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;color:var(--ink);background:radial-gradient(1100px 600px at 85% -10%,rgba(246,205,211,.55),transparent 60%),radial-gradient(900px 550px at -10% 20%,rgba(230,200,122,.35),transparent 60%),linear-gradient(160deg,var(--ivory),var(--cream) 55%,#fbe9ec);min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.15}
+p{line-height:1.75;color:var(--ink-soft)}
+img{max-width:100%;display:block}
+.hidden{display:none!important}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--gold);margin-bottom:.8rem}
+.lead{font-family:"Cormorant Garamond",serif;font-size:clamp(1.35rem,3vw,1.7rem);font-style:italic;color:var(--ink)}
+.btn{font-family:Poppins,sans-serif;font-size:1rem;font-weight:500;border:none;cursor:pointer;padding:.95rem 2rem;border-radius:999px;transition:.25s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn-gold{color:#fff;background:linear-gradient(135deg,var(--gold-soft),var(--gold) 55%,var(--rose));box-shadow:0 14px 34px rgba(201,162,75,.4)}
+.btn-soft{color:var(--rose);background:rgba(255,255,255,.78);border:1px solid var(--blush)}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.float-item{position:absolute;top:-6vh;animation:floatDown linear infinite;user-select:none}
+@keyframes floatDown{0%{transform:translateY(-6vh) rotate(0);opacity:0}10%{opacity:.9}50%{transform:translateY(52vh) translateX(4vw) rotate(160deg)}90%{opacity:.7}100%{transform:translateY(112vh) translateX(-3vw) rotate(320deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+.lock-screen{position:relative;z-index:5;min-height:100vh;display:grid;place-items:center;padding:2rem 1.2rem;transition:opacity .9s,transform .9s}
+.lock-screen.unlocked{opacity:0;transform:scale(1.06);pointer-events:none}
+.lock-card{width:min(560px,100%);text-align:center;background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(201,162,75,.35);border-radius:34px;padding:clamp(2rem,6vw,3.4rem);box-shadow:var(--shadow)}
+.lock-card h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:.7rem}
+.lock-subtitle{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;margin-bottom:1.8rem}
+.envelope{position:relative;width:170px;height:118px;margin:0 auto 1.6rem;animation:envFloat 3.2s ease-in-out infinite}
+@keyframes envFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+.envelope-body{position:absolute;inset:0;background:linear-gradient(150deg,#fff,var(--blush));border:1px solid rgba(201,162,75,.5);border-radius:14px;box-shadow:0 18px 40px rgba(196,80,110,.28)}
+.envelope-flap{position:absolute;left:0;right:0;top:0;height:58px;background:linear-gradient(160deg,var(--blush),#f2aebb);clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
+.envelope-letter{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:2rem;z-index:1}
+.wax-heart{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;font-size:1.7rem;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}30%{transform:translate(-50%,-50%) scale(1.25)}}
+#passwordForm{display:grid;gap:.9rem}
+#passwordInput{font-family:Poppins,sans-serif;font-size:1rem;text-align:center;padding:1rem 1.2rem;border-radius:999px;border:1px solid var(--beige);background:rgba(255,255,255,.92);color:var(--ink);outline:none}
+#passwordInput:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(230,200,122,.35)}
+.password-error{min-height:1.4em;color:var(--rose);font-size:.92rem}
+.lock-hint{margin-top:1.1rem;font-size:.9rem;font-style:italic}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.unlock-burst{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.burst-heart{position:absolute;left:50%;top:55%;animation:burstFly 1.9s ease-out forwards}
+@keyframes burstFly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));opacity:0}}
+.app{position:relative;z-index:2;animation:pageIn 1s ease both}
+.topbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding:.85rem clamp(1rem,4vw,2.6rem);background:rgba(255,250,243,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,75,.3)}
+.brand{font-family:"Playfair Display",serif;font-size:1.15rem;font-weight:700;color:var(--ink);background:none;border:none;cursor:pointer}
+.main-nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.main-nav button{font-family:Poppins,sans-serif;font-size:.88rem;padding:.5rem .95rem;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink-soft);cursor:pointer;transition:.25s}
+.main-nav button:hover{color:var(--rose);background:rgba(246,205,211,.45)}
+.main-nav button.active{color:#fff;background:linear-gradient(135deg,var(--gold),var(--rose));box-shadow:0 8px 20px rgba(196,80,110,.35)}
+main{width:min(1180px,100%);margin:0 auto;padding:clamp(1.6rem,5vw,3.5rem) clamp(1.1rem,4vw,2.5rem) 1rem}
+.page{display:none}
+.page.active{display:block;animation:pageIn .75s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.section-head{text-align:center;max-width:720px;margin:0 auto 2.6rem}
+.section-head h2{font-size:clamp(2rem,5.5vw,3.1rem);margin-bottom:.8rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,4.5rem);align-items:center;min-height:68vh}
+.hero-copy h2{font-size:clamp(2.3rem,6vw,4rem);margin-bottom:1.2rem}
+.hero-copy p{margin-bottom:1.1rem;max-width:54ch}
+.hero-photo{background:#fff;padding:16px 16px 12px;border-radius:10px;box-shadow:var(--shadow);transform:rotate(2.5deg);transition:.45s}
+.hero-photo:hover{transform:rotate(0) scale(1.02)}
+.hero-photo img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-photo figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;text-align:center;padding:.8rem 0 .3rem;color:var(--rose)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.6rem}
+.timeline-card{background:var(--card);border:1px solid rgba(201,162,75,.32);border-radius:var(--radius);padding:2rem;box-shadow:0 16px 40px rgba(150,100,60,.13);transition:.35s}
+.timeline-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.timeline-icon{font-size:2.1rem;display:block;margin-bottom:.9rem}
+.timeline-date{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem}
+.timeline-card h3{font-size:1.45rem;margin-bottom:.6rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.7rem}
+.polaroid{background:#fff;padding:12px 12px 8px;border-radius:8px;box-shadow:0 16px 38px rgba(150,100,60,.18);cursor:zoom-in;transition:.4s}
+.polaroid:nth-child(odd){transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid:hover{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:var(--shadow)}
+.polaroid img{border-radius:5px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.polaroid figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.18rem;text-align:center;color:var(--rose);padding:.65rem 0 .35rem}
+.letter-wrap{text-align:center;max-width:760px;margin:0 auto}
+.letter-envelope{position:relative;width:min(420px,90%);height:250px;margin:0 auto 2rem;background:linear-gradient(155deg,#fff,var(--blush));border:1px solid rgba(201,162,75,.5);border-radius:18px;box-shadow:var(--shadow);display:grid;place-items:center;overflow:hidden;transition:.6s}
+.letter-envelope.opened{transform:scale(.92);opacity:.55}
+.letter-flap{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(160deg,var(--blush),#f2aebb);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.8s}
+.letter-envelope.opened .letter-flap{transform:rotateX(180deg)}
+.letter-seal{font-size:3rem;z-index:2}
+.letter-envelope p{position:absolute;bottom:1.2rem;left:0;right:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem}
+.letter-paper{margin-top:2.4rem;text-align:left;background:repeating-linear-gradient(transparent,transparent 35px,rgba(201,162,75,.14) 36px),linear-gradient(170deg,#fffdf8,var(--cream));border:1px solid rgba(201,162,75,.4);border-radius:14px;padding:clamp(1.8rem,5vw,3rem);box-shadow:var(--shadow);animation:pageIn .8s ease both}
+.letter-paper h3{font-size:1.7rem;margin-bottom:1.1rem;color:var(--rose)}
+#letterText{font-family:"Cormorant Garamond",serif;font-size:1.32rem;line-height:1.85;color:var(--ink);white-space:pre-wrap;min-height:8em}
+.letter-sign{margin-top:1.6rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;color:var(--rose);text-align:right}
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:1.4rem}
+.reason-card{perspective:1100px;height:235px;cursor:pointer;background:none;border:none;font-family:inherit}
+.reason-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.7,.3,1.2);display:block}
+.reason-card.flipped .reason-inner{transform:rotateY(180deg)}
+.reason-face{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 16px 38px rgba(150,100,60,.16)}
+.reason-front{background:linear-gradient(150deg,#fff,var(--blush));border:1px solid rgba(201,162,75,.45)}
+.reason-number{font-family:"Playfair Display",serif;font-size:2.6rem;color:var(--gold);display:block}
+.reason-back{background:linear-gradient(150deg,var(--rose),#a83a5c);transform:rotateY(180deg)}
+.reason-back p{font-family:"Cormorant Garamond",serif;font-size:1.42rem;font-style:italic;line-height:1.5;color:#fff}
+.question-card{max-width:760px;margin:0 auto 1.8rem;text-align:center;background:var(--card);border:1px solid rgba(201,162,75,.32);border-radius:var(--radius);padding:clamp(1.8rem,5vw,2.8rem);box-shadow:0 16px 40px rgba(150,100,60,.13)}
+.question-card h3{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:1.4rem}
+.question-actions{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+.answer-output{min-height:1.8em;margin-top:1.3rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.4rem;color:var(--rose)}
+.love-meter{position:relative;height:34px;border-radius:999px;background:rgba(246,205,211,.55);border:1px solid var(--blush);overflow:hidden;margin-bottom:1.4rem}
+.love-meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-soft),var(--rose));border-radius:999px;transition:width .15s linear}
+.love-meter span{position:absolute;inset:0;display:grid;place-items:center;font-weight:600}
+.countdown-box{max-width:860px;margin:0 auto;text-align:center}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.countdown-unit{background:var(--card);border:1px solid rgba(201,162,75,.4);border-radius:var(--radius);padding:1.8rem .6rem;box-shadow:0 16px 40px rgba(150,100,60,.14)}
+.countdown-unit strong{display:block;font-family:"Playfair Display",serif;font-size:clamp(2rem,7vw,3.4rem);color:var(--rose)}
+.countdown-unit span{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:600}
+.countdown-placeholder{background:var(--card);border:1px solid rgba(201,162,75,.4);border-radius:34px;padding:clamp(2.4rem,7vw,4rem);box-shadow:var(--shadow)}
+.infinity{font-family:"Playfair Display",serif;font-size:clamp(4rem,14vw,7rem);color:var(--gold);line-height:1}
+.countdown-placeholder h3{font-size:clamp(1.6rem,4.5vw,2.3rem);margin:1rem 0 .8rem}
+.final-card{max-width:820px;margin:0 auto;text-align:center;background:radial-gradient(600px 320px at 50% -10%,rgba(246,205,211,.8),transparent 65%),var(--card);border:1px solid rgba(201,162,75,.45);border-radius:38px;padding:clamp(2.6rem,7vw,4.5rem);box-shadow:var(--shadow)}
+.final-card h2{font-size:clamp(2rem,5.5vw,3.2rem);margin-bottom:1.3rem}
+.final-card p{margin-bottom:1.1rem}
+.big-heart{font-size:4.6rem;margin:1.4rem 0 .6rem;animation:beatSmall 1.4s ease-in-out infinite}
+@keyframes beatSmall{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}}
+.final-love{font-size:clamp(1.9rem,6vw,3rem);color:var(--rose);margin-bottom:2rem}
+.pager{width:min(1180px,100%);margin:1.5rem auto 0;padding:0 clamp(1.1rem,4vw,2.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.page-indicator{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;color:var(--ink-soft)}
+.footer{text-align:center;padding:2.6rem 1rem 7.5rem}
+.footer p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem}
+.lightbox,.hug-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(58,32,38,.82);backdrop-filter:blur(10px);padding:1.2rem;animation:pageIn .4s ease both}
+.lightbox-figure{max-width:min(760px,92vw);text-align:center}
+.lightbox-figure img{max-height:76vh;width:auto;margin:0 auto;border-radius:14px;border:10px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.lightbox-figure figcaption{margin-top:1.1rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.45rem;color:#ffe9ee}
+.lightbox-btn{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer}
+.lightbox-close{top:1.2rem;right:1.2rem;font-size:1.15rem}
+.lightbox-prev{left:1rem;top:50%;transform:translateY(-50%)}
+.lightbox-next{right:1rem;top:50%;transform:translateY(-50%)}
+.hug-overlay{background:radial-gradient(circle at 50% 40%,rgba(246,205,211,.95),rgba(196,80,110,.92))}
+.hug-content{text-align:center;color:#fff;max-width:620px}
+.hug-content h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1rem}
+.hug-content p{color:#ffe9ee;font-size:1.1rem;margin-bottom:2rem}
+.hug-emoji{font-size:6rem;animation:hugBounce 1.2s ease-in-out infinite}
+@keyframes hugBounce{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.16) rotate(3deg)}}
+.music-player{position:fixed;left:1rem;bottom:1rem;z-index:70;display:flex;align-items:center;gap:.85rem;width:min(340px,calc(100vw - 2rem));padding:.8rem 1rem;background:rgba(255,252,247,.94);backdrop-filter:blur(14px);border:1px solid rgba(201,162,75,.45);border-radius:22px;box-shadow:var(--shadow)}
+.music-toggle{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;font-size:1.45rem;background:linear-gradient(135deg,var(--gold-soft),var(--rose));box-shadow:0 12px 28px rgba(196,80,110,.4)}
+.music-player.playing .music-icon{display:inline-block;animation:spinNote 2.6s linear infinite}
+@keyframes spinNote{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.music-info{flex:1;min-width:0}
+.music-title{font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:.3rem}
+.music-row{display:flex;align-items:center;gap:.5rem}
+.music-row span{font-size:.72rem;color:var(--ink-soft);min-width:2.2em;text-align:center}
+.music-player input[type=range]{flex:1;accent-color:var(--rose);cursor:pointer}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;min-height:auto}.hero-copy p{margin-left:auto;margin-right:auto}.hero-photo{max-width:420px;margin:0 auto}.topbar{justify-content:center}.main-nav{justify-content:center}}
+@media(max-width:560px){.countdown-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.1rem}.reasons-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.reason-card{height:205px}.pager .btn{padding:.8rem 1.2rem;font-size:.92rem}}
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"><div id="floatingLayer"></div></div>
+
+<section id="lockScreen" class="lock-screen">
+  <div class="lock-card reveal">
+    <div class="envelope"><div class="envelope-letter">💌</div><div class="envelope-body"></div><div class="envelope-flap"></div><div class="wax-heart">❤️</div></div>
+    <p class="eyebrow">Ek chota sa surprise</p>
+    <h1>Hey My Kuchu Puchu! ❤️</h1>
+    <p class="lock-subtitle">Someone has created a little world just for you...</p>
+    <form id="passwordForm" autocomplete="off">
+      <input id="passwordInput" type="password" placeholder="Dil ka password likho, Jaan...">
+      <button type="submit" class="btn btn-gold">Unlock My Love 💌</button>
+      <p id="passwordError" class="password-error"></p>
+    </form>
+    <p class="lock-hint">Hint: woh teen lafz jo main tumhein har roz kehna chahti hoon. 🤭</p>
+  </div>
+</section>
+<div id="unlockBurst" class="unlock-burst" aria-hidden="true"></div>
+
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <button class="brand" data-go="welcome" type="button">For My Kuchu Puchu ❤️</button>
+    <nav class="main-nav">
+      <button type="button" data-go="welcome">Home</button>
+      <button type="button" data-go="story">Our Story</button>
+      <button type="button" data-go="memories">Memories</button>
+      <button type="button" data-go="letter">Love Letter</button>
+      <button type="button" data-go="reasons">Reasons</button>
+      <button type="button" data-go="questions">Questions</button>
+      <button type="button" data-go="countdown">Countdown</button>
+      <button type="button" data-go="final">Surprise</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="page-welcome">
+      <div class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Sirf tumhare liye, Jaan</p>
+          <h2>Welcome to Your Little World, Jaan ❤️</h2>
+          <p class="lead">Yeh choti si website sirf tumhare liye banayi hai, kyun ke tum meri zindagi ka sab se khoobsurat hissa ho.</p>
+          <p>Is duniya ke har page mein mera dil hai — kuch yaadein, kuch baatein, aur bohat saara pyaar. Aaram se dekho, muskurao, aur yaad rakho ke tum kitne special ho.</p>
+          <button class="btn btn-gold" type="button" data-go="story">Let's Begin Our Love Story ❤️</button>
+        </div>
+        <figure class="hero-photo reveal">
+          <img src="assets/kuchu%20puchu.1.jpeg" alt="Mera Kuchu Puchu">
+          <figcaption>Mera favourite person ❤️</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="page" id="page-story">
+      <div class="section-head reveal"><p class="eyebrow">Hamari kahani</p><h2>Our Love Story</h2><p>Har khoobsurat kahani ke kuch khaas panne hote hain. Yeh hamare hain.</p></div>
+      <div class="timeline">
+        <article class="timeline-card reveal"><span class="timeline-icon">🌸</span><p class="timeline-date">[ Tarih yahan likhein ]</p><h3>The Day We Met</h3><p>Woh din jab meri zindagi mein ek aisa insaan aaya, jis ne sab kuch khoobsurat bana diya.</p></article>
+        <article class="timeline-card reveal"><span class="timeline-icon">💬</span><p class="timeline-date">[ Tarih yahan likhein ]</p><h3>Our First Conversation</h3><p>Pehli baat cheet, pehli muskurahat... aur dil ne chupke se keh diya tha, yeh insaan khaas hai.</p></article>
+        <article class="timeline-card reveal"><span class="timeline-icon">📸</span><p class="timeline-date">[ Apni yaad yahan likhein ]</p><h3>Our Special Memories</h3><p>Choti choti baatein, hansna, aur woh lamhe jo aaj bhi yaad karke dil khush ho jata hai.</p></article>
+        <article class="timeline-card reveal"><span class="timeline-icon">✨</span><p class="timeline-date">[ Apna lamha yahan likhein ]</p><h3>Our Beautiful Moments</h3><p>Tumhare saath guzra har lamha mere liye ek tohfa hai, Jaan.</p></article>
+        <article class="timeline-card reveal"><span class="timeline-icon">🤝</span><p class="timeline-date">Har din</p><h3>Our Journey Together</h3><p>Haath mein haath, dil se dil — hum har din apni kahani ko aur khoobsurat banate hain.</p></article>
+        <article class="timeline-card reveal"><span class="timeline-icon">🌙</span><p class="timeline-date">Hamesha</p><h3>Our Future Dreams</h3><p>Meri har dua mein tum ho, aur mere har khwab mein hamara saath.</p></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-memories">
+      <div class="section-head reveal"><p class="eyebrow">Tasaveer mein chupa pyaar</p><h2>Our Memories</h2><p>Har tasveer mein mera Kuchu Puchu. Kisi bhi photo par click karo, Jaan.</p></div>
+      <div class="gallery">
+        <figure class="polaroid reveal" data-caption="Meri duniya ka sab se khoobsurat chehra ❤️"><img src="assets/kuchu%20puchu.1.jpeg" alt="Kuchu Puchu 1" loading="lazy"><figcaption>Meri duniya ❤️</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Tumhari smile meri favourite hai 😍"><img src="assets/kuchu%20puchu.2.jpeg" alt="Kuchu Puchu 2" loading="lazy"><figcaption>That smile 😍</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Mera Jaan, mera sukoon 🌸"><img src="assets/kuchu%20puchu.3.jpeg" alt="Kuchu Puchu 3" loading="lazy"><figcaption>Mera sukoon 🌸</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Tum ho to har din special hai ✨"><img src="assets/kuchu%20puchu.4.jpeg" alt="Kuchu Puchu 4" loading="lazy"><figcaption>Har din special ✨</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Mere dil ka sab se pyaara hissa 💖"><img src="assets/kuchu%20puchu.5.jpeg" alt="Kuchu Puchu 5" loading="lazy"><figcaption>Dil ka hissa 💖</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Tumhare saath har lamha khoobsurat hai 🌹"><img src="assets/kuchu%20puchu.6.jpeg" alt="Kuchu Puchu 6" loading="lazy"><figcaption>Har lamha khoobsurat 🌹</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Mera favourite person, hamesha 🤍"><img src="assets/kuchu%20puchu.7.jpeg" alt="Kuchu Puchu 7" loading="lazy"><figcaption>Favourite person 🤍</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Tum meri khushi ho, Jaan 😊"><img src="assets/kuchu%20puchu.8.jpeg" alt="Kuchu Puchu 8" loading="lazy"><figcaption>Meri khushi 😊</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Allah ka shukar hai ke tum mile 🙏❤️"><img src="assets/kuchu%20puchu.9.jpeg" alt="Kuchu Puchu 9" loading="lazy"><figcaption>Shukar hai tum mile ❤️</figcaption></figure>
+        <figure class="polaroid reveal" data-caption="Forever yours, my Kuchu Puchu 💍"><img src="assets/kuchu%20puchu.10.jpeg" alt="Kuchu Puchu 10" loading="lazy"><figcaption>Forever yours 💍</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="page" id="page-letter">
+      <div class="section-head reveal"><p class="eyebrow">Dil se likha hua</p><h2>A Love Letter For Jaan</h2><p>Yeh khat sirf tumhare liye hai, Kuchu Puchu.</p></div>
+      <div class="letter-wrap reveal">
+        <div id="letterEnvelope" class="letter-envelope"><div class="letter-flap"></div><div class="letter-seal">❤️</div><p>Mere Jaan ke naam</p></div>
+        <button id="openLetterBtn" class="btn btn-gold" type="button">Open My Letter 💌</button>
+        <article id="letterPaper" class="letter-paper hidden">
+          <h3>Mere Pyaare Kuchu Puchu,</h3>
+          <p id="letterText"></p>
+          <p class="letter-sign">— Tumhari, sirf tumhari ❤️</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-reasons">
+      <div class="section-head reveal"><p class="eyebrow">Har card mein ek wajah</p><h2>10 Reasons Why I Love My Kuchu Puchu ❤️</h2><p>Har card par click karo, Jaan.</p></div>
+      <div id="reasonsGrid" class="reasons-grid"></div>
+    </section>
+
+    <section class="page" id="page-questions">
+      <div class="section-head reveal"><p class="eyebrow">Thoda sa khel, bohat saara pyaar</p><h2>Cute Questions For Jaan</h2></div>
+      <div class="question-card reveal">
+        <h3>Jaan, kya tum mujhse pyaar karte ho? ❤️</h3>
+        <div class="question-actions">
+          <button class="btn btn-gold answer-btn" type="button" data-answer="Pata tha mujhe! Aur main tum se us se bhi zyada pyaar karti hoon, Kuchu Puchu! 😍❤️">Bohat zyada! 😍</button>
+          <button class="btn btn-soft answer-btn" type="button" data-answer="Obviously! Aur obviously main hi tumhari favourite person hoon! 😂❤️">Obviously meri jaan!</button>
+        </div>
+        <p class="answer-output"></p>
+      </div>
+      <div class="question-card reveal">
+        <h3>Who is your favourite person? 🤭</h3>
+        <div class="question-actions"><button class="btn btn-gold answer-btn" type="button" data-answer="Tumhari favourite person main hi hoon! 😂❤️">Jawab dekho</button></div>
+        <p class="answer-output"></p>
+      </div>
+      <div class="question-card reveal">
+        <h3>Kitna pyaar karte ho mujhse? 🥺</h3>
+        <div class="love-meter"><div id="loveMeterFill" class="love-meter-fill"></div><span id="loveMeterText">0%</span></div>
+        <div class="question-actions"><button id="loveMeterBtn" class="btn btn-gold" type="button">Meter chalao ❤️</button></div>
+        <p class="answer-output" id="loveMeterOutput"></p>
+      </div>
+    </section>
+
+    <section class="page" id="page-countdown">
+      <div class="section-head reveal"><p class="eyebrow">Woh khaas din</p><h2>Our Anniversary Countdown</h2><p>Har din tumhare saath, ek nayi anniversary jaisa hai.</p></div>
+      <div id="countdownBox" class="countdown-box reveal"></div>
+    </section>
+
+    <section class="page" id="page-final">
+      <div class="final-card reveal">
+        <p class="eyebrow">Aakhri baat, dil se</p>
+        <h2>Kuchu Puchu, ek baat yaad rakhna... ❤️</h2>
+        <p class="lead">Chahe zindagi mein kitne bhi ups and downs aayein, meri dua hai ke hum hamesha ek doosre ka haath thaamay rakhein.</p>
+        <p>You're my favourite person, my safe place, and my forever love.</p>
+        <div class="big-heart">❤️</div>
+        <h3 class="final-love">I LOVE YOU JAAN! ❤️</h3>
+        <button id="hugBtn" class="btn btn-gold" type="button">One More Hug? 🤗</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="pager">
+    <button id="prevBtn" class="btn btn-soft" type="button">← Previous</button>
+    <span id="pageIndicator" class="page-indicator"></span>
+    <button id="nextBtn" class="btn btn-gold" type="button">Next →</button>
+  </div>
+  <footer class="footer"><p>Banaya gaya bohat saare pyaar ke saath, sirf mere Kuchu Puchu ke liye ❤️</p></footer>
+</div>
+
+<div id="lightbox" class="lightbox hidden">
+  <button id="lightboxClose" class="lightbox-btn lightbox-close" type="button">✕</button>
+  <button id="lightboxPrev" class="lightbox-btn lightbox-prev" type="button">‹</button>
+  <figure class="lightbox-figure"><img id="lightboxImg" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+  <button id="lightboxNext" class="lightbox-btn lightbox-next" type="button">›</button>
+</div>
+
+<div id="hugOverlay" class="hug-overlay hidden">
+  <div class="hug-content">
+    <div class="hug-emoji">🤗</div>
+    <h2>Yeh lo, sab se bara wala hug, Jaan! ❤️</h2>
+    <p>Ab tum hamesha ke liye mere dil mein band ho gaye ho, Kuchu Puchu.</p>
+    <button id="hugClose" class="btn btn-gold" type="button">Hug wapas bhi do 🤭</button>
+  </div>
+</div>
+
+<div id="musicPlayer" class="music-player hidden">
+  <button id="musicToggle" class="music-toggle" type="button"><span class="music-icon">🎵</span></button>
+  <div class="music-info">
+    <p class="music-title">Hamara gaana ❤️</p>
+    <div class="music-row"><span id="musicCurrent">0:00</span><input id="musicProgress" type="range" min="0" max="100" value="0"><span id="musicDuration">0:00</span></div>
+    <div class="music-row"><span>🔊</span><input id="musicVolume" type="range" min="0" max="100" value="80"></div>
+  </div>
+  <audio id="bgMusic" src="assets/kuchu%20puchu.mp3" preload="metadata" loop></audio>
+</div>
+
+<script>
+const SETTINGS = {
+  password: "i love you",
+  anniversaryDate: null
+};
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const random = (min, max) => Math.random() * (max - min) + min;
+
+(function () {
+  const layer = $("#floatingLayer");
+  const symbols = ["❤️","💗","🌸","✨","💖","🌹","💫"];
+  const count = window.innerWidth < 640 ? 18 : 30;
+  for (let i = 0; i < count; i++) {
+    const item = document.createElement("span");
+    item.className = "float-item";
+    item.textContent = symbols[i % symbols.length];
+    item.style.left = random(0, 98) + "vw";
+    item.style.fontSize = random(.8, 1.7) + "rem";
+    item.style.animationDuration = random(11, 24) + "s";
+    item.style.animationDelay = random(-24, 0) + "s";
+    layer.appendChild(item);
+  }
+})();
+
+function heartBurst(total = 42) {
+  const burst = $("#unlockBurst");
+  const hearts = ["❤️","💖","💗","💕","🌸","✨"];
+  for (let i = 0; i < total; i++) {
+    const heart = document.createElement("span");
+    heart.className = "burst-heart";
+    heart.textContent = hearts[i % hearts.length];
+    const angle = random(0, Math.PI * 2);
+    const distance = random(140, Math.min(window.innerWidth, window.innerHeight) * .62);
+    heart.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+    heart.style.setProperty("--dy", (Math.sin(angle) * distance - 90) + "px");
+    heart.style.setProperty("--rot", random(-160, 160) + "deg");
+    heart.style.fontSize = random(1, 2.4) + "rem";
+    heart.style.animationDelay = random(0, .35) + "s";
+    burst.appendChild(heart);
+    setTimeout(() => heart.remove(), 2600);
+  }
+}
+
+const revealObserver = new IntersectionObserver(entries =>
+  entries.forEach(e => e.isIntersecting && e.target.classList.add("visible")), { threshold: .12 });
+$$(".reveal").forEach(el => revealObserver.observe(el));
+
+const PAGES = ["welcome","story","memories","letter","reasons","questions","countdown","final"];
+let currentPage = 0;
+function goToPage(name) {
+  const index = PAGES.indexOf(name);
+  if (index === -1) return;
+  currentPage = index;
+  PAGES.forEach(p => $("#page-" + p).classList.toggle("active", p === name));
+  $$(".main-nav button").forEach(b => b.classList.toggle("active", b.dataset.go === name));
+  $("#prevBtn").disabled = currentPage === 0;
+  $("#nextBtn").disabled = currentPage === PAGES.length - 1;
+  $("#pageIndicator").textContent = "Page " + (currentPage + 1) + " of " + PAGES.length + " ❤️";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  $$("#page-" + name + " .reveal").forEach(el => revealObserver.observe(el));
+}
+$$("[data-go]").forEach(b => b.addEventListener("click", () => goToPage(b.dataset.go)));
+$("#prevBtn").addEventListener("click", () => goToPage(PAGES[currentPage - 1]));
+$("#nextBtn").addEventListener("click", () => goToPage(PAGES[currentPage + 1]));
+
+const music = $("#bgMusic"), musicPlayer = $("#musicPlayer"), musicToggle = $("#musicToggle");
+function formatTime(s) { if (!Number.isFinite(s)) return "0:00"; return Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0"); }
+function playMusic() {
+  music.play().then(() => { musicPlayer.classList.add("playing"); $(".music-icon", musicToggle).textContent = "⏸️"; })
+  .catch(() => { musicPlayer.classList.remove("playing"); $(".music-icon", musicToggle).textContent = "🎵"; });
+}
+function pauseMusic() { music.pause(); musicPlayer.classList.remove("playing"); $(".music-icon", musicToggle).textContent = "🎵"; }
+musicToggle.addEventListener("click", () => music.paused ? playMusic() : pauseMusic());
+music.volume = .8;
+$("#musicVolume").addEventListener("input", e => music.volume = e.target.value / 100);
+music.addEventListener("loadedmetadata", () => $("#musicDuration").textContent = formatTime(music.duration));
+music.addEventListener("timeupdate", () => {
+  $("#musicCurrent").textContent = formatTime(music.currentTime);
+  if (music.duration > 0) $("#musicProgress").value = music.currentTime / music.duration * 100;
+});
+$("#musicProgress").addEventListener("input", e => {
+  if (music.duration > 0) music.currentTime = e.target.value / 100 * music.duration;
+});
+
+$("#passwordForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const entered = $("#passwordInput").value.trim().toLowerCase().replace(/\s+/g, " ");
+  if (entered === SETTINGS.password.toLowerCase()) {
+    heartBurst(55);
+    const lock = $("#lockScreen");
+    lock.classList.add("unlocked");
+    setTimeout(() => {
+      lock.classList.add("hidden");
+      $("#app").classList.remove("hidden");
+      musicPlayer.classList.remove("hidden");
+      goToPage("welcome");
+      playMusic();
+    }, 850);
+  } else {
+    const card = $(".lock-card");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    $("#passwordError").textContent = "Galat password, Jaan 🥺 Dil se socho, jawab bohat pyaara hai...";
+    $("#passwordInput").select();
+  }
+});
+
+const polaroids = $$(".polaroid"), lightbox = $("#lightbox");
+let lightboxIndex = 0;
+function showLightbox(i) {
+  lightboxIndex = (i + polaroids.length) % polaroids.length;
+  const img = $("img", polaroids[lightboxIndex]);
+  $("#lightboxImg").src = img.src;
+  $("#lightboxImg").alt = img.alt;
+  $("#lightboxCaption").textContent = polaroids[lightboxIndex].dataset.caption || "";
+  lightbox.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() { lightbox.classList.add("hidden"); document.body.style.overflow = ""; }
+polaroids.forEach((card, i) => card.addEventListener("click", () => showLightbox(i)));
+$("#lightboxClose").addEventListener("click", closeLightbox);
+$("#lightboxPrev").addEventListener("click", () => showLightbox(lightboxIndex - 1));
+$("#lightboxNext").addEventListener("click", () => showLightbox(lightboxIndex + 1));
+lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", e => {
+  if (lightbox.classList.contains("hidden")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") showLightbox(lightboxIndex - 1);
+  if (e.key === "ArrowRight") showLightbox(lightboxIndex + 1);
+});
+
+const LETTER_TEXT = `Jaan, kabhi kabhi lafz chotay par jatay hain jab dil mein bohat kuch ho. Phir bhi aaj main koshish karti hoon ke tumhein bata sakoon ke tum mere liye kya ho.
+
+Tum meri zindagi ki sab se khoobsurat wajah ho muskuranay ki. Tumhare honay se aam din bhi khaas lagtay hain, aur mushkil din bhi aasan ho jatay hain. Main har roz Allah ka shukar karti hoon ke us ne mujhe tum jaisa saathi diya — mera sukoon, meri khushi, mera ghar.
+
+Tum ne meri zindagi ko pyaar, izzat aur khushiyon se bhar diya hai. Tumhare saath har lamha ek tohfa hai, aur main chahti hoon ke yeh tohfa mujhe zindagi bhar milta rahe.
+
+Ek waada hai mera tum se, Kuchu Puchu: chahe waqt kaisa bhi ho, main har roz, har lamha, sirf tumhein hi chunungi. Aaj bhi, kal bhi, hamesha bhi.
+
+I love you, Jaan. Bohat zyada.`;
+let letterOpened = false;
+$("#openLetterBtn").addEventListener("click", () => {
+  if (letterOpened) return;
+  letterOpened = true;
+  $("#letterEnvelope").classList.add("opened");
+  $("#openLetterBtn").textContent = "Khat khul gaya 💌";
+  $("#openLetterBtn").disabled = true;
+  $("#letterPaper").classList.remove("hidden");
+  heartBurst(24);
+  const target = $("#letterText");
+  let i = 0;
+  const type = () => {
+    target.textContent = LETTER_TEXT.slice(0, i);
+    i += 2;
+    if (i <= LETTER_TEXT.length + 2) setTimeout(type, 24);
+  };
+  setTimeout(type, 450);
+});
+
+const REASONS = [
+  "Tumhari smile meri favourite hai. 😍",
+  "Tumhare saath har din special lagta hai. ✨",
+  "Tum meri khushi ho, Jaan. 😊",
+  "Tumhara hona meri zindagi ki sab se bari blessing hai. 🙏",
+  "Tum mere favourite person ho. ❤️",
+  "Tumhare saath chup rehna bhi sukoon deta hai. 🌸",
+  "Tum meri har dua ka jawab ho. 🤲",
+  "Tum ho to ghar, ghar lagta hai. 🏡",
+  "Tumhari awaaz sun kar din ban jata hai. 🎶",
+  "Main har roz sirf tumhein hi chunungi, hamesha. 💍"
+];
+REASONS.forEach((reason, i) => {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "reason-card reveal";
+  card.innerHTML = '<span class="reason-inner"><span class="reason-face reason-front"><span><span class="reason-number">' + (i+1) + '</span><p>Click karo, Jaan ❤️</p></span></span><span class="reason-face reason-back"><p>' + reason + '</p></span></span>';
+  card.addEventListener("click", () => {
+    card.classList.toggle("flipped");
+    if (card.classList.contains("flipped")) heartBurst(8);
+  });
+  $("#reasonsGrid").appendChild(card);
+  revealObserver.observe(card);
+});
+
+$$(".answer-btn").forEach(btn => btn.addEventListener("click", () => {
+  $(".answer-output", btn.closest(".question-card")).textContent = btn.dataset.answer;
+  heartBurst(16);
+}));
+let meterRunning = false;
+$("#loveMeterBtn").addEventListener("click", () => {
+  if (meterRunning) return;
+  meterRunning = true;
+  let value = 0;
+  $("#loveMeterOutput").textContent = "";
+  const tick = () => {
+    value += Math.ceil(random(2, 7));
+    if (value >= 1000) {
+      $("#loveMeterFill").style.width = "100%";
+      $("#loveMeterText").textContent = "1000% ❤️";
+      $("#loveMeterOutput").textContent = "Meter toot gaya, Jaan! Pyaar naapna mumkin hi nahi hai. 😂❤️";
+      heartBurst(36);
+      meterRunning = false;
+      return;
+    }
+    $("#loveMeterFill").style.width = Math.min(value / 10, 100) + "%";
+    $("#loveMeterText").textContent = value + "%";
+    setTimeout(tick, 55);
+  };
+  tick();
+});
+
+(function () {
+  const box = $("#countdownBox");
+  if (!SETTINGS.anniversaryDate) {
+    box.innerHTML = '<div class="countdown-placeholder"><div class="infinity">∞</div><h3>Hamara pyaar waqt se bara hai</h3><p>Jaan, hamari anniversary sirf ek din nahi hai — tumhare saath guzra har din mere liye celebration hai. Yeh countdown hamaray us khaas din ke liye hai, aur tab tak, har din tumhara hai. ❤️</p></div>';
+    return;
+  }
+  box.innerHTML = '<div class="countdown-grid"><div class="countdown-unit"><strong id="cdDays">0</strong><span>Days</span></div><div class="countdown-unit"><strong id="cdHours">0</strong><span>Hours</span></div><div class="countdown-unit"><strong id="cdMinutes">0</strong><span>Minutes</span></div><div class="countdown-unit"><strong id="cdSeconds">0</strong><span>Seconds</span></div></div>';
+  const target = new Date(SETTINGS.anniversaryDate).getTime();
+  const update = () => {
+    const diff = Math.max(0, target - Date.now());
+    $("#cdDays").textContent = Math.floor(diff / 86400000);
+    $("#cdHours").textContent = String(Math.floor(diff % 86400000 / 3600000)).padStart(2, "0");
+    $("#cdMinutes").textContent = String(Math.floor(diff % 3600000 / 60000)).padStart(2, "0");
+    $("#cdSeconds").textContent = String(Math.floor(diff % 60000 / 1000)).padStart(2, "0");
+  };
+  update();
+  setInterval(update, 1000);
+})();
+
+$("#hugBtn").addEventListener("click", () => {
+  $("#hugOverlay").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  heartBurst(60);
+});
+$("#hugClose").addEventListener("click", () => {
+  $("#hugOverlay").classList.add("hidden");
+  document.body.style.overflow = "";
+  heartBurst(30);
+});
+</script>
+</body>
+</html>
